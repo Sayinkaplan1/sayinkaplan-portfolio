@@ -44,8 +44,8 @@ export const PROFILE: ProfileConfig = {
     'sayinkaplan.com, geliştirdiğim projeleri canlı demoları, teknik mimarileri ve kaynak detaylarıyla düzenli bir katalog halinde paylaştığım kişisel alanımdır.',
   ],
   links: {
-    email: 'iletisim@sayinkaplan.com',
-    github: 'https://github.com/sayinkaplan',
+    email: 'sayinkaplanahmetemir@gmail.com',
+    github: 'https://github.com/Sayinkaplan1',
     linkedin: 'https://linkedin.com/in/sayinkaplan',
   },
   pillars: [
