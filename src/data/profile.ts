@@ -46,7 +46,7 @@ export const PROFILE: ProfileConfig = {
   links: {
     email: 'sayinkaplanahmetemir@gmail.com',
     github: 'https://github.com/Sayinkaplan1',
-    linkedin: 'https://linkedin.com/in/sayinkaplan',
+    linkedin: 'https://www.linkedin.com/in/ahmet-emir-say%C4%B1nkaplan-079678238/',
   },
   pillars: [
     {
