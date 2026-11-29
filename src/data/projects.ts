@@ -1,4 +1,10 @@
-export type ProjectCategory = 'Tümü' | 'Full-Stack' | '3D & Harita' | 'Veritabanı' | 'Masaüstü'
+export type ProjectCategory =
+  | 'Tümü'
+  | 'Full-Stack'
+  | '3D & Harita'
+  | 'Veritabanı'
+  | 'Masaüstü'
+  | 'Web & Mobil'
 
 export interface ProjectArchitectureLayer {
   layer: string
@@ -11,6 +17,7 @@ export interface ProjectItem {
   index: string
   title: string
   subtitle: string
+  kindLabel?: string
   status: 'Canlıda' | 'Geliştiriliyor' | 'Arşiv'
   year: string
   categories: Exclude<ProjectCategory, 'Tümü'>[]
@@ -134,6 +141,60 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
   },
+  {
+    id: 'alisveris-listem',
+    index: '03',
+    title: 'Alışveriş Listem',
+    subtitle: 'Gerçek Zamanlı Bulut Eşitlemeli Web, PWA ve Android Alışveriş Uygulaması',
+    kindLabel: 'CANLI WEB & PWA',
+    status: 'Canlıda',
+    year: '2026',
+    categories: ['Full-Stack', 'Web & Mobil'],
+    summary:
+      'Telefon, tablet ve bilgisayarda şifre saklamadan Google ile giriş yaparak anlık eşitlenen; tek tıkla süreli ortak liste davet linki paylaşılabilen, adet/miktar, özel kategori ve geri al destekli hafif alışveriş uygulaması.',
+    highlights: [
+      'Şifre saklamadan Google OAuth 2.0 + PKCE (S256) ve HttpOnly güvenli oturumlarla kullanıcıya özel izole bulut kasası',
+      'Cloudflare Durable Objects (SQLite) ve WebSocket ile cihazlar arası milisaniye seviyesinde anlık liste ve favori eşitleme',
+      '1 saat, 24 saat veya 7 gün süreli ve anında iptal edilebilir ortak liste davet bağlantısı (uygulama gerekmeden tarayıcıdan katılım)',
+      'iOS/iPadOS ve Android için tam ekran PWA desteği, yerel-öncelikli çevrimdışı kullanım, otomatik sıralama ve özel kategoriler',
+    ],
+    stack: [
+      'Cloudflare Workers',
+      'Durable Objects',
+      'WebSocket',
+      'Google OAuth 2.0',
+      'PWA',
+      'Android Kotlin',
+    ],
+    productionUrl: 'https://liste.sayinkaplan.com',
+    ctaLabel: 'Uygulamayı Aç',
+    metrics: [
+      { label: 'Eşitleme', value: 'Anlık WS' },
+      { label: 'Giriş', value: 'Google OAuth' },
+      { label: 'Platform', value: 'Web · PWA · APK' },
+      { label: 'Paylaşım', value: 'Süreli Link' },
+    ],
+    architecture: [
+      {
+        layer: 'Web, PWA & Android Arayüzü',
+        platform: 'liste.sayinkaplan.com · Android WebView',
+        details:
+          '120 FPS donanım hızlandırmalı mobil arayüz; giriş yapmadan yerel-öncelikli çalışır, PWA manifesti ile telefon ve tabletlere tek tıkla kurulur.',
+      },
+      {
+        layer: 'Kimlik Doğrulama & API Katmanı',
+        platform: 'Cloudflare Workers + Google OAuth 2.0',
+        details:
+          'PKCE (S256) + HMAC imzalı CSRF koruması, sunucuda SHA-256 özetli oturumlar ve HttpOnly/Secure çerezlerle şifresiz yüksek güvenlik.',
+      },
+      {
+        layer: 'Gerçek Zamanlı Veri & Ortak Odalar',
+        platform: 'Cloudflare Durable Objects (SQLite)',
+        details:
+          'Her Google hesabı için kalıcı izole bulut kasası ve süreli ortak liste odaları için otomatik süre bitimi (Alarm) silme mekanizması.',
+      },
+    ],
+  },
 ]
 
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
@@ -142,4 +203,5 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
   '3D & Harita',
   'Veritabanı',
   'Masaüstü',
+  'Web & Mobil',
 ]

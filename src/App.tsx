@@ -23,7 +23,7 @@ import {
 import { ScrollytellingShowcase } from './components/ScrollytellingStage'
 
 const NAV_ITEMS = [
-  { id: 'projeler', href: '#projeler', label: 'Projelerim' },
+  { id: 'projeler', href: '#projeler', label: 'Uygulamalarım' },
   { id: 'yetenekler', href: '#yetenekler', label: 'Teknolojiler' },
   { id: 'hakkinda', href: '#hakkinda', label: 'Hakkında' },
   { id: 'iletisim', href: '#iletisim', label: 'İletişim' },
@@ -95,12 +95,13 @@ export function App() {
 
   const tickerItems = [
     'React 19 & TypeScript',
+    'Alışveriş Listem · PWA',
+    'Cloudflare Workers & WebSocket',
     'Electron & Python',
     'Three.js 3D Harita',
     'ASP.NET Core 9 Web API',
     'Microsoft SQL Server 2025',
     'Windows Dinamik Ada',
-    'Cloudflare Pages & DNS',
     'Afet Stok Atlası',
   ]
 
@@ -335,79 +336,96 @@ export function App() {
               onOpenArchitecture={() => setInspectProject(featuredProject)}
             />
 
-            {/* Additional Projects (GitHub & Open Source Catalog) */}
+            {/* Additional Projects (Uygulamalarım) */}
             {additionalProjects.length > 0 && (
-              <div className="mt-10 grid gap-5">
-                {additionalProjects.map((project, idx) => {
-                  const projectHref = project.repoUrl ?? resolveProjectUrl(project).url
-                  return (
-                    <ScrollReveal key={project.id} delay={0.06 * (idx + 1)} className="group">
-                      <TiltCard className="rounded-2xl border border-rule bg-paper p-6 shadow-[0_14px_34px_-26px_rgba(27,26,23,0.32)] transition-colors duration-300 hover:border-rule-strong sm:p-7">
-                        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-                          <div className="max-w-2xl">
-                            <div className="flex flex-wrap items-center gap-2.5">
-                              <span className="font-mono text-[11px] font-semibold tracking-wider text-terracotta uppercase">
-                                PROJE {project.index} // AÇIK KAYNAK
-                              </span>
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-sage">
-                                <span className="h-1.5 w-1.5 rounded-full bg-sage" />
-                                {project.status} · {project.year}
-                              </span>
-                            </div>
-
-                            <h3 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
-                              {project.title}
-                            </h3>
-                            <p className="mt-1 text-xs font-medium text-ink-muted sm:text-sm">
-                              {project.subtitle}
-                            </p>
-                            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                              {project.summary}
-                            </p>
-
-                            <div className="mt-4 flex flex-wrap gap-1.5">
-                              {project.stack.map((tech) => (
-                                <span
-                                  key={tech}
-                                  className="rounded-md border border-rule bg-canvas px-2.5 py-1 font-mono text-[11px] text-ink"
-                                >
-                                  {tech}
+              <div id="uygulamalarim" className="mt-12">
+                <ScrollReveal>
+                  <div className="mb-5 flex items-baseline justify-between">
+                    <div>
+                      <p className="font-mono text-xs font-semibold tracking-widest text-terracotta uppercase">
+                        UYGULAMALARIM
+                      </p>
+                      <h3 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-ink">
+                        Canlı Web, Masaüstü ve Mobil Uygulamalar
+                      </h3>
+                    </div>
+                  </div>
+                </ScrollReveal>
+                <div className="grid gap-5">
+                  {additionalProjects.map((project, idx) => {
+                    const projectHref = project.repoUrl ?? resolveProjectUrl(project).url
+                    const isGithubRepo = Boolean(project.repoUrl)
+                    return (
+                      <ScrollReveal key={project.id} delay={0.06 * (idx + 1)} className="group">
+                        <TiltCard className="rounded-2xl border border-rule bg-paper p-6 shadow-[0_14px_34px_-26px_rgba(27,26,23,0.32)] transition-colors duration-300 hover:border-rule-strong sm:p-7">
+                          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                            <div className="max-w-2xl">
+                              <div className="flex flex-wrap items-center gap-2.5">
+                                <span className="font-mono text-[11px] font-semibold tracking-wider text-terracotta uppercase">
+                                  PROJE {project.index} // {project.kindLabel ?? 'AÇIK KAYNAK'}
                                 </span>
-                              ))}
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-sage">
+                                  <span className="h-1.5 w-1.5 rounded-full bg-sage" />
+                                  {project.status} · {project.year}
+                                </span>
+                              </div>
+
+                              <h3 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
+                                {project.title}
+                              </h3>
+                              <p className="mt-1 text-xs font-medium text-ink-muted sm:text-sm">
+                                {project.subtitle}
+                              </p>
+                              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                                {project.summary}
+                              </p>
+
+                              <div className="mt-4 flex flex-wrap gap-1.5">
+                                {project.stack.map((tech) => (
+                                  <span
+                                    key={tech}
+                                    className="rounded-md border border-rule bg-canvas px-2.5 py-1 font-mono text-[11px] text-ink"
+                                  >
+                                    {tech}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+
+                            <div className="flex shrink-0 flex-wrap items-center gap-2.5 lg:flex-col lg:items-stretch">
+                              <a
+                                href={projectHref}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-medium text-paper transition-transform duration-200 hover:-translate-y-0.5 hover:bg-ink/85"
+                              >
+                                {isGithubRepo && (
+                                  <svg
+                                    className="h-4 w-4"
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                    aria-hidden="true"
+                                  >
+                                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                                  </svg>
+                                )}
+                                {project.ctaLabel ?? (isGithubRepo ? 'GitHub Reposunu Aç' : 'Uygulamayı Aç')}
+                                <ArrowUpRight className="h-4 w-4" />
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() => setInspectProject(project)}
+                                className="inline-flex items-center justify-center gap-2 rounded-xl border border-rule-strong bg-canvas/75 px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:bg-stone"
+                              >
+                                Mimariyi İncele
+                              </button>
                             </div>
                           </div>
-
-                          <div className="flex shrink-0 flex-wrap items-center gap-2.5 lg:flex-col lg:items-stretch">
-                            <a
-                              href={projectHref}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-medium text-paper transition-transform duration-200 hover:-translate-y-0.5 hover:bg-ink/85"
-                            >
-                              <svg
-                                className="h-4 w-4"
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                                aria-hidden="true"
-                              >
-                                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-                              </svg>
-                              {project.ctaLabel ?? 'GitHub Reposunu Aç'}
-                              <ArrowUpRight className="h-4 w-4" />
-                            </a>
-                            <button
-                              type="button"
-                              onClick={() => setInspectProject(project)}
-                              className="inline-flex items-center justify-center gap-2 rounded-xl border border-rule-strong bg-canvas/75 px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:bg-stone"
-                            >
-                              Mimariyi İncele
-                            </button>
-                          </div>
-                        </div>
-                      </TiltCard>
-                    </ScrollReveal>
-                  )
-                })}
+                        </TiltCard>
+                      </ScrollReveal>
+                    )
+                  })}
+                </div>
               </div>
             )}
 
