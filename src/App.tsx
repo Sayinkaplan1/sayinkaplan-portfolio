@@ -95,11 +95,11 @@ export function App() {
 
   const tickerItems = [
     'React 19 & TypeScript',
+    'Electron & Python',
     'Three.js 3D Harita',
-    'MapLibre GL & OSRM',
     'ASP.NET Core 9 Web API',
     'Microsoft SQL Server 2025',
-    'T-SQL View · SP · Cursor',
+    'Windows Dinamik Ada',
     'Cloudflare Pages & DNS',
     'Afet Stok Atlası',
   ]
@@ -186,8 +186,8 @@ export function App() {
                 </motion.div>
 
                 <h1 className="mt-7 font-serif text-4xl leading-[1.09] font-semibold tracking-tight text-ink sm:text-5xl lg:text-[3.65rem]">
-                  <MaskedReveal delay={0.05}>Veri odaklı web uygulamaları</MaskedReveal>
-                  <MaskedReveal delay={0.14}>ve etkileşimli harita sistemleri</MaskedReveal>
+                  <MaskedReveal delay={0.05}>Modern web ve masaüstü</MaskedReveal>
+                  <MaskedReveal delay={0.14}>yazılım uygulamaları</MaskedReveal>
                   <MaskedReveal delay={0.23}>
                     <span className="italic text-terracotta">geliştiriyorum.</span>
                   </MaskedReveal>

@@ -36,9 +36,9 @@ export const PROFILE: ProfileConfig = {
   role: 'Yazılım Geliştirici & Veri Tabanı Sistemleri',
   location: 'Türkiye',
   availability: 'Yeni projelere ve iş birliklerine açık',
-  headline: 'Veri odaklı web uygulamaları ve etkileşimli harita sistemleri geliştiriyorum.',
+  headline: 'Modern web ve masaüstü yazılım uygulamaları geliştiriyorum.',
   subheadline:
-    'Modern arayüz mühendisliğini ASP.NET Core, Microsoft SQL Server (T-SQL) ve bulut mimarileriyle birleştirerek gerçek problemlere ölçeklenebilir çözümler üretiyorum.',
+    'Modern arayüz tasarımını güçlü backend sistemleri, masaüstü teknolojileri ve bulut mimarileriyle birleştirerek gerçek problemlere akıcı ve ölçeklenebilir yazılım çözümleri üretiyorum.',
   aboutParagraphs: [
     'Üniversite eğitimimle paralel olarak özellikle ilişkisel veritabanı tasarımı (T-SQL, Stored Procedure, View, Transaction), ASP.NET Core Web API geliştirme ve etkileşimli ön yüz mimarileri üzerine çalışıyorum.',
     'sayinkaplan.com, geliştirdiğim projeleri canlı demoları, teknik mimarileri ve kaynak detaylarıyla düzenli bir katalog halinde paylaştığım kişisel alanımdır.',
