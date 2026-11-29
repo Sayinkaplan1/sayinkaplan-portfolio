@@ -1,4 +1,4 @@
-export type ProjectCategory = 'Tümü' | 'Full-Stack' | '3D & Harita' | 'Veritabanı'
+export type ProjectCategory = 'Tümü' | 'Full-Stack' | '3D & Harita' | 'Veritabanı' | 'Masaüstü'
 
 export interface ProjectArchitectureLayer {
   layer: string
@@ -20,6 +20,7 @@ export interface ProjectItem {
   productionUrl: string
   localDevUrl?: string
   repoUrl?: string
+  ctaLabel?: string
   metrics: {
     label: string
     value: string
@@ -86,6 +87,59 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
   },
+  {
+    id: 'dinamik-ada',
+    index: '02',
+    title: 'Windows Dinamik Ada',
+    subtitle: 'Windows 10/11 İçin iOS Tarzı Akıcı Dynamic Island Masaüstü Uygulaması',
+    status: 'Canlıda',
+    year: '2026',
+    categories: ['Masaüstü', 'Full-Stack'],
+    summary:
+      'Spotify, YouTube ve tüm Windows medya oturumlarını canlı algılayan; doğrulanmış albüm kapağı, sürükle-bırak dosya tepsisi, zamanlayıcı, canlı hava durumu, özel tema ve tek tıkla kurulum sunan açık kaynak masaüstü uygulaması.',
+    highlights: [
+      'WinRT SMTC ve PyCaw ile tüm Windows medya oynatıcılarına tam kontrol ve canlı ses HUD entegrasyonu',
+      'Paralel iTunes/Deezer doğrulamalı kapak motoru, kalıcı önbellek ve akıcı hover genişleme/kapanma fiziği',
+      'Dosya tepsisi (drag-in / drag-out), Pomodoro zamanlayıcı, Open-Meteo hava durumu ve mini takvim widget’ları',
+      'Kişiselleştirilebilir temalar, özel görsel/video arka planları ve Kurulum.bat ile tek tıkla kurulum',
+    ],
+    stack: ['Electron', 'JavaScript', 'Python', 'WinRT SMTC', 'PyCaw', 'CSS3'],
+    productionUrl: 'https://github.com/Sayinkaplan1/Dinamic_Island',
+    repoUrl: 'https://github.com/Sayinkaplan1/Dinamic_Island',
+    ctaLabel: 'GitHub Reposunu Aç',
+    metrics: [
+      { label: 'Platform', value: 'Win 10/11' },
+      { label: 'Kurulum', value: 'Tek Tık' },
+      { label: 'Widget', value: '6+ Modül' },
+      { label: 'Lisans', value: 'MIT' },
+    ],
+    architecture: [
+      {
+        layer: 'Şeffaf Masaüstü Arayüzü',
+        platform: 'Electron + Chromium Renderer',
+        details:
+          'Çerçevesiz, her zaman üstte kalan şeffaf pencere; yumuşak CSS geçişleri, akıllı fare geçirgenliği (click-through) ve OS imleç takibi.',
+      },
+      {
+        layer: 'Sistem Medya & Ses Servisi',
+        platform: 'Python (WinRT SMTC + PyCaw)',
+        details:
+          'Windows GlobalSystemMediaTransportControls oturumlarını ve sistem sesini stdin/stdout JSON akışı üzerinden düşük gecikmeyle Electron’a iletir.',
+      },
+      {
+        layer: 'Kapak Doğrulama & Önbellek',
+        platform: 'Paralel iTunes + Deezer API',
+        details:
+          'Öncelikle oynatıcının yerel SMTC kapağını kullanır; bulunamazsa sanatçı/parça puanlamasıyla yalnızca doğrulanmış kapakları kalıcı önbelleğe alır.',
+      },
+    ],
+  },
 ]
 
-export const PROJECT_CATEGORIES: ProjectCategory[] = ['Tümü', 'Full-Stack', '3D & Harita', 'Veritabanı']
+export const PROJECT_CATEGORIES: ProjectCategory[] = [
+  'Tümü',
+  'Full-Stack',
+  '3D & Harita',
+  'Veritabanı',
+  'Masaüstü',
+]

@@ -119,7 +119,7 @@ export function ProjectArchitectureModal({
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-ink/85"
                 >
-                  Uygulamayı Aç
+                  {project.ctaLabel ?? 'Uygulamayı Aç'}
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
